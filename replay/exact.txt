@@ -1,0 +1,5 @@
+explicit constants Section 7 OK
+non-metabelian U_6(F_5) commutator-conjugate expansions 24 OK
+word lengths and dihedral 2^(L-1) ratios OK
+Lemma 6 sine-squared checks 472 OK
+exhaustive binary cycle indicators 65812 max ratio 0.156250 <= 1 OK

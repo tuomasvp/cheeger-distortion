@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or reference this manuscript or verification suite, please cite it as below."
+title: "The Exponential Rate of Cheeger Distortion Under Abelianization: Weighted Finite Nilpotent Groups and a Reduction to Metabelian Quotients"
+authors:
+  - family-names: "Peronvuo"
+    given-names: "Tuomas"
+    affiliation: "Independent Researcher"
+date-released: "2026-12-22"
+version: "1.0.0"
+keywords:
+  - nilpotent groups
+  - metabelian groups
+  - Cheeger constant
+  - conductance
+  - abelianization
+  - Cayley graphs
+  - spectral gap
+license: "CC-BY-4.0"

@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Sone}{\mathbb{S}^1}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\round}{\operatorname{round}}
+\newcommand{\met}{\mathrm{met}}
+
+\title{\textbf{The Exponential Rate of Cheeger Distortion Under Abelianization:\\Weighted Finite Nilpotent Groups and a Reduction to Metabelian Quotients}}
+\author{Tuomas Peronvuo\\{\normalsize Independent Researcher}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The ratio $h_A / h_G$ of the Cheeger constant of a finite nilpotent walk's abelianization $A = G/G'$ to that of the original walk on $G$ can grow exponentially in the nilpotency class $L$. Let $R_L$ denote the supremum of $h_A/h_G$ over all nontrivial finite nilpotent groups of class at most $L$ and all generating probability laws $\mu$ on $G$, with no restriction on degree, rank, symmetry, or minimum generator weight. We determine the exact exponential rate of $R_L$:
+\[
+2^{L - 1} \le R_L^{\met} \le R_L \le C(1 + L) 2^L, \qquad
+\lim_{L \to \infty} R_L^{1/L} = 2,
+\]
+where $R_L^{\met}$ restricts to metabelian nilpotent groups ($G'' = 1$). This sharply separates worst-case Cheeger distortion ($2^L$) from worst-case relaxation-time distortion ($4^L$, attained on dihedral $2$-groups).
+
+The proof establishes a stronger structural reduction to the maximal metabelian quotient $M = G/G''$:
+\[
+0 \le \frac{h_A}{h_G} - \frac{h_A}{h_M} \le 12288 \cdot 2^L, \qquad
+\|f - P_M f\|_2^2 \le \frac{6144 \cdot 2^L}{h_A}\mathcal{E}_G(f).
+\]
+In particular, the entire spectral subspace of the symmetrized Laplacian below $h_A/(6144 \cdot 2^L)$ factors through $M$, and $R_L = O(2^L)$ holds if and only if $R_L^{\met} = O(2^L)$. Outside $M$, simultaneous subword control over all conjugates exploits $2c + t + b \le L$ to neutralize the quadratic cost of commutator word length. Within $M$, a commutator $Z = [X, Y]$ of two independent lazy walks of length $N = \lceil 1/h_A \rceil$ detects every nontrivial alternating bicharacter uniformly, yielding an indicator-$L^1$ estimate within a linear factor $1 + L$ of the dihedral lower bound. When the abelianization $A$ has exponent two, summing disjoint-arc bounds across character orders via the order--depth inequality $D + e - 1 \le L$ and binary polynomial support bounds removes the linear factor completely, giving $h_A / h_G = O(2^L)$. All arguments are unconditional.
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Main Results and Conventions}
+\label{sec:intro}
+% ==============================================================================
+
+How severely can passing from a finite nilpotent group to its abelianization hide a geometric bottleneck? For a positive integer $L$, let $G$ range over all nontrivial finite nilpotent groups of nilpotency class at most $L$, and let $\mu$ range over all generating probability distributions on $G$. Equip every quotient of $G$ with the pushforward law of $\mu$, keeping all loops and multiplicities. Write $G' = [G, G]$ for the derived subgroup, $G'' = [G', G']$ for the second derived subgroup, $A = G/G'$ for the abelianization, and $M = G/G''$ for the maximal metabelian quotient of $G$. Write $h_G$, $h_M$, and $h_A$ for their normalized Cheeger constants (defined below), and set
+\[
+R_L = \sup_{G, \mu} \frac{h_A}{h_G}, \qquad
+R_L^{\met} = \sup_{G, \mu : G'' = 1} \frac{h_A}{h_G}.
+\]
+Because every nontrivial finite nilpotent group has nontrivial abelianization ($|A| \ge 2$) and $\mu$ is generating, $h_G, h_M, h_A > 0$ are strictly positive.
+
+\begin{theorem}[Exact Exponential Rate of Cheeger Distortion]
+\label{thm:exp_rate}
+There exists an absolute constant $C > 0$ (explicitly $C = 2^{74}$) such that for every integer $L \ge 1$,
+\[
+2^{L - 1} \le R_L^{\met} \le R_L \le C(1 + L) 2^L.
+\]
+In particular,
+\begin{equation}
+\label{eq:exp_rate}
+\lim_{L \to \infty} R_L^{1/L} = 2.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Metabelian Reduction]
+\label{thm:metabelian}
+For every nontrivial finite nilpotent group $G$ of class at most $L$ and every generating probability law $\mu$ on $G$,
+\begin{equation}
+\label{eq:met_cheeger}
+0 \le \frac{h_A}{h_G} - \frac{h_A}{h_M} \le C 2^L
+\end{equation}
+with an absolute constant $C > 0$ (explicitly $C = 12288$). More strongly, for the orthogonal projection $P_M$ onto functions factoring through $M$ and every $f \in L^2(G)$,
+\begin{equation}
+\label{eq:met_l2}
+\|f - P_M f\|_2^2 \le \frac{C' 2^L}{h_A}\mathcal{E}_G(f)
+\end{equation}
+with $C' = 6144$. Consequently, the entire spectral subspace of the symmetrized walk's Laplacian below $h_A / (C' 2^L)$ consists exclusively of lifts from $M$, and $R_L = O(2^L)$ holds if and only if $R_L^{\met} = O(2^L)$.
+\end{theorem}
+
+\begin{theorem}[Sharp Order for Binary Abelianizations]
+\label{thm:binary}
+If the abelianization $A = G/G'$ is elementary abelian of exponent two, then for every generating probability law $\mu$ on $G$,
+\[
+\frac{h_A}{h_G} \le C 2^L
+\]
+for an absolute constant $C > 0$ (explicitly $C = 2^{60}$), with no restriction on rank, support size, or weights. The dihedral $2$-groups $D_{2^{L+1}}$ attain the order $2^{L-1}$.
+\end{theorem}
+
+Throughout the paper, $C$ denotes an absolute positive constant whose value may change from line to line; explicit conservative constants are tracked in Section~\ref{sec:constants}. No asymptotic conditions on supports or weights are assumed, and all proofs are unconditional and independent of the finite verification checks.
+
+\subsection{Conventions and Preliminaries}
+
+Let $G_1 = G$ and $G_{i+1} = [G_i, G]$ be the lower central series of $G$, so $G_{L+1} = \{1\}$. We use $[a, b] = a b a^{-1} b^{-1}$ and left-nested commutators $[a_1, \dots, a_i] = [[a_1, \dots, a_{i-1}], a_i]$. Equip $G$ with the uniform probability measure $\pi(S) = |S|/|G|$ and corresponding $L^p(G, \pi)$ norms. Writing $R_g f(x) = f(x g)$, define
+\[
+b_G(f) = \frac{1}{2}\E_{g \sim \mu}\|R_g f - f\|_1, \qquad
+\mathcal{E}_G(f) = \frac{1}{2}\E_{g \sim \mu}\|R_g f - f\|_2^2, \qquad
+h_G = \min_{0 < \pi(S) \le 1/2} \frac{b_G(\1_S)}{\pi(S)}.
+\]
+Because right translation is bijective on $G$, both $b_G(f)$ and $\mathcal{E}_G(f)$ are unchanged upon replacing $\mu$ by its additive symmetrization $(\mu + \check{\mu})/2$, where $\check{\mu}(g) = \mu(g^{-1})$; we therefore assume $\mu$ is symmetric throughout. For any indicator $f = \1_S$, $\mathcal{E}_G(\1_S) = b_G(\1_S)$, and $h_G \le 1$ (since $\|R_g \1_S - \1_S\|_1 \le 2\pi(S)$). Write $\lambda_G$ for the minimum of $\mathcal{E}_G(f)$ over mean-zero unit vectors $f \in L^2(G)$, and use the same conventions on every quotient. For $\theta \in \R$, write $\|\theta\|_{\T} = \min_{k \in \Z}|\theta - k|$ for the distance to the nearest integer.
+
+For any nontrivial quotient $Q = G/N$ and its conditional expectation $P_Q$, lifting cuts from $Q$ to $G$ gives $h_G \le h_Q$. Conversely, if every indicator $f = \1_S$ satisfies $\|f - P_Q f\|_2^2 \le D b_G(f)$, then
+\begin{equation}
+\label{eq:coarea_transfer}
+\frac{1}{h_G} \le \frac{1}{h_Q} + 2 D.
+\end{equation}
+Indeed, because $N \lhd G$, $P_Q$ commutes with $R_g$ and contracts $L^1$, so $b_G(f) \ge b_Q(P_Q f)$. Integrating level sets of any real $u$ on $Q$ yields the coarea inequality $b_Q(u) \ge h_Q \inf_{t \in \R}\|u - t\|_1$, since integrating $\min\{\pi(u > s), \pi(u \le s)\}$ gives $\E|u - m|$ at a median $m$. For $f = \1_S$ with $\pi(S) \le 1/2$, $0$ is a median of $f$, so $\inf_t \|f - t\|_1 = \pi(S)$; computing fiberwise gives $\|f - P_Q f\|_1 = 2\|f - P_Q f\|_2^2$. By the triangle inequality, $b_G(f) \ge h_Q(\pi(S) - 2\|f - P_Q f\|_2^2) \ge h_Q(\pi(S) - 2 D b_G(f))$, and dividing by $h_Q b_G(f)$ proves \eqref{eq:coarea_transfer}.
+
+We use two further elementary facts:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Character-to-conductance bound:} For any nontrivial character $\xi \in \widehat{A}$ of order $q \ge 2$, taking the preimage of $\lfloor q/2 \rfloor$ consecutive residues in $\Z/q\Z$ (which has measure $\lfloor q/2 \rfloor / q \ge 1/3$) and noting that a step of phase $\theta \in [-1/2, 1/2)$ moves at most $q|\theta|$ residues out of the interval gives
+\begin{equation}
+\label{eq:char_cheeger}
+h_A \le 3\E_\mu\!\left\|\frac{\arg \xi(g)}{2\pi}\right\|_{\T}
+\le \frac{3}{4}\E_\mu|1 - \xi(g)|,
+\end{equation}
+using $|1 - e^{2\pi i\theta}| = 2|\sin(\pi\theta)| \ge 4\|\theta\|_{\T}$.
+\item \emph{Generation and multilinearity of lower central layers:} For every $i \ge 1$, the quotient $G_i / G_{i+1}$ is generated by the cosets of left-nested $i$-fold commutators $[g_1, \dots, g_i]$ in lifts of any generating set of $A$, and the induced map $G^i \to G_i / G_{i+1}$ factors through a multilinear map $A^i \to G_i / G_{i+1}$. This follows inductively from centrality of $G_i/G_{i+1}$ in $G/G_{i+1}$ and the commutator identities $[xy, z] = [x, z]^y [y, z]$ and $[x, yz] = [x, y][x, z]^y$. Descending from $G_{L+1} = \{1\}$ shows that any subset of $G$ with generating image in $A$ generates $G$.
+\end{enumerate}
+
+% ==============================================================================
+\section{Simultaneous Control of Conjugates}
+\label{sec:conjugates}
+% ==============================================================================
+
+Let $\rho$ be a unitary representation of $G$ and let $v$ be a unit vector; write $d(g) = \|\rho(g)v - v\|$. If $K \lhd G$ has abelian image under $\rho$, let $(P_\chi)_{\chi \in \widehat{K}}$ be the orthogonal spectral projections for $\rho(K)$ indexed by characters of $K$, and set $v_\chi = P_\chi v$. Because $K \lhd G$, each $\rho(g)$ permutes the eigenspaces via $\rho(g)^{-1} P_\chi \rho(g) = P_{\chi^g}$, where $\chi^g(k) = \chi(g k g^{-1})$.
+
+\begin{lemma}[Simultaneous Control of All Subwords]
+\label{lem:subwords}
+Let $(g_1, \dots, g_m)$ be a list of $m \ge 0$ elements of $G$ with $d(g_i) \le d$ for all $i$, and let $\mathcal{W}$ be the set of all $2^m$ subwords of $(g_1, \dots, g_m)$ taken in order (including the empty word). Then
+\begin{equation}
+\label{eq:subwords}
+\sum_{\chi \in \widehat{K}} \max_{w \in \mathcal{W}} \|P_\chi(\rho(w)v - v)\|^2
+\le (\sqrt{2} + 1)^2 2^m d^2 < 6\cdot 2^m d^2.
+\end{equation}
+For subwords of a reversed list, apply \eqref{eq:subwords} to the reversed list.
+\end{lemma}
+
+\begin{proof}
+For $m = 0$, $\mathcal{W} = \{1\}$ and the left side is $0$. For $m \ge 1$, write $\mathcal{W}_{i-1}$ for the set of at most $2^{i-1}$ subwords of $(g_1, \dots, g_{i-1})$. Telescoping any subword $w = g_{i_1} \cdots g_{i_r} \in \mathcal{W}$ into its one-letter steps gives
+\[
+\rho(w)v - v = \sum_{k=1}^r \rho(g_{i_1} \cdots g_{i_{k-1}})(\rho(g_{i_k})v - v),
+\]
+so for each $\chi \in \widehat{K}$,
+\[
+\max_{w \in \mathcal{W}} \|P_\chi(\rho(w)v - v)\|
+\le \sum_{i=1}^m M_{i,\chi}, \qquad
+M_{i,\chi} := \max_{u \in \mathcal{W}_{i-1}} \|P_\chi \rho(u)(\rho(g_i)v - v)\|.
+\]
+Bounding each squared maximum by the sum over $u \in \mathcal{W}_{i-1}$ and using orthogonality of $(P_\chi)$ gives
+\[
+\sum_\chi M_{i,\chi}^2
+\le \sum_{u \in \mathcal{W}_{i-1}} \sum_\chi \|P_\chi \rho(u)(\rho(g_i)v - v)\|^2
+= \sum_{u \in \mathcal{W}_{i-1}} \|\rho(g_i)v - v\|^2
+\le 2^{i-1} d^2,
+\]
+so $\|M_i\|_{\ell^2(\widehat{K})} \le 2^{(i-1)/2} d$. Applying the triangle inequality in $\ell^2(\widehat{K})$ and summing the geometric series yields
+\[
+\left(\sum_\chi \max_{w \in \mathcal{W}} \|P_\chi(\rho(w)v - v)\|^2\right)^{1/2}
+\le d \sum_{i=1}^m 2^{(i-1)/2}
+= d\,\frac{2^{m/2} - 1}{\sqrt{2} - 1}
+\le (\sqrt{2} + 1) 2^{m/2} d.
+\]
+Squaring proves \eqref{eq:subwords}.
+\end{proof}
+
+\begin{lemma}[Central Bracket Bound on a Single Spectral Component]
+\label{lem:central_bracket}
+Suppose $H \lhd G$ has image of nilpotency class $c \ge 2$ under $\rho$, and let $K = H_c$ be the $c$-th lower central term of $H$ (so $\rho(K)$ is central in $\rho(H)$ and abelian). Let $X_i = w_i B_i w_i^{-1} \in H$ ($1 \le i \le c$). Fix a character $\chi \in \widehat{K}$, and set
+\[
+u = v_\chi = P_\chi v, \qquad u_i = P_\chi \rho(w_i) v, \qquad \Delta_i = \|(\rho(X_i) - I)u_i\|, \qquad l_c = 3\cdot 2^{c-1} - 2.
+\]
+Let $n_i$ be the number of occurrences of slot $i$ (counting inverses) in the expanded left-nested $c$-fold commutator word $[X_1, \dots, X_c]$, so $\sum_{i=1}^c n_i = l_c$. If $\sum_{i=1}^c n_i \|u_i - u\| \le \|u\|/4$, then
+\begin{equation}
+\label{eq:central_bracket}
+\big|1 - \chi([X_1, \dots, X_c])\big|\,\|u\|^2
+\le 32\pi\, l_c \sum_{i=1}^c n_i \Delta_i^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the word-length recurrence $l_1 = 1$, $l_{i+1} = 2 l_i + 2$, the expanded commutator $[X_1, \dots, X_c]$ has total length $l_c = 3\cdot 2^{c-1} - 2 = \sum_{i=1}^c n_i$. Because $\rho(K)$ is central in $\rho(H)$, every $\rho(X_i)$ commutes with $P_\chi$ and preserves the $\chi$-eigenspace, and the $c$-fold bracket $[X_1, \dots, X_c] \in K$ is multilinear in its $H$-arguments under $\rho$. Write $\chi([X_1, \dots, X_c]) = e^{2\pi i \theta}$ with $\tau = \|\theta\|_{\T} \in [0, 1/2]$. If $\tau = 0$, \eqref{eq:central_bracket} is trivial.
+
+Assume $\tau > 0$ and choose $a = 1$ if $\tau \ge 1/8$, and $a = \lceil (8\tau)^{-1/2} \rceil \ge 2$ if $\tau < 1/8$. When $\tau < 1/8$, $(8\tau)^{-1/2} > 1$ implies $a < 2(8\tau)^{-1/2}$, so in both cases $a^2\tau \in [1/8, 1/2]$ and $a^2 \le 1/\tau$. Consider the powered commutator $W = [X_1^a, X_2^a, X_3, \dots, X_c] \in K$. By multilinearity, $\rho(W)$ acts on $u$ as multiplication by $e^{2\pi i a^2 \theta}$, so
+\[
+\|(\rho(W) - I)u\| = 2\sin(\pi a^2 \tau)\|u\| \ge 2\sin(\pi/8)\|u\|.
+\]
+On the other hand, treat each powered entry $X_i^{\pm a}$ ($i = 1, 2$) and unpowered entry $X_i^{\pm 1}$ ($i \ge 3$) as a single letter. By unitarity and subadditivity of displacement, for $i = 1, 2$,
+\[
+\|(\rho(X_i^{\pm a}) - I)u\|
+\le \|(\rho(X_i^{\pm a}) - I)u_i\| + \|(\rho(X_i^{\pm a}) - I)(u - u_i)\|
+\le a\Delta_i + 2\|u_i - u\|,
+\]
+and the same bound holds for $i \ge 3$ since $a \ge 1$. Crucially, the vector-change error $2\|u_i - u\|$ carries no factor of $a$. Summing over all $l_c = \sum_i n_i$ letters of $W$ and using $\sum_i n_i\|u_i - u\| \le \|u\|/4$ yields
+\[
+2\sin(\pi/8)\|u\| \le a\sum_{i=1}^c n_i \Delta_i + 2\sum_{i=1}^c n_i \|u_i - u\|
+\le a\sum_{i=1}^c n_i \Delta_i + \frac{1}{2}\|u\|.
+\]
+Since $2\sin(\pi/8) - 1/2 > 1/4$, we obtain $\frac{1}{4}\|u\| \le a\sum_{i=1}^c n_i \Delta_i$. Squaring, applying Cauchy--Schwarz with weights $n_i$, and using $a^2 \le 1/\tau$ and $|1 - e^{2\pi i\theta}| \le 2\pi\tau$ proves \eqref{eq:central_bracket}.
+\end{proof}
+
+% ==============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:metabelian}}{Theorem 1.2}: The Metabelian Reduction}
+\label{sec:metabelian}
+% ==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:metabelian}]
+The irreducible summands of $L^2(G)$ orthogonal to $\operatorname{im}(P_M)$ are precisely those nontrivial on $G''$. Fix such an irreducible unitary representation $\rho$ and a unit vector $v$. Pass temporarily to the quotient $\overline{G} = G/\ker\rho$, pulling all characters of $\overline{G}/\overline{G}'$ back to $A$. Set $H = \overline{G}'$, let $c \ge 2$ be the nilpotency class of $H$, and let $K = H_c$ be its $c$-th lower central term. Then $K \lhd \overline{G}$ is abelian and central in $H$.
+
+Define $K_0 = K$ and $K_{i+1} = [K_i, \overline{G}]$, and let $b \ge 0$ be the largest integer with $K_b \neq \{1\}$. Since $K_b$ is central in $\overline{G}$, Schur's lemma implies $K_b$ acts by scalars under $\rho$. As in Section~\ref{sec:intro}, the map
+\[
+(k, y_1, \dots, y_b) \longmapsto [k, y_1, \dots, y_b] \in K_b
+\]
+(interpreted as $k$ when $b = 0$) is a homomorphism in each variable separately, factoring through $A$ in $y_1, \dots, y_b$, and the $c$-fold bracket $[X_1, \dots, X_c] \in K$ is a homomorphism in each $X_i \in H/[H, H]$.
+
+Choose integers $t_1, \dots, t_c \ge 0$ maximizing $t = \sum_{i=1}^c t_i$ subject to the existence of $X_i \in \overline{G}_{2 + t_i}$ and $y_1, \dots, y_b \in \overline{G}$ with $[[X_1, \dots, X_c], y_1, \dots, y_b] \neq 1$. Such a choice exists because $K$ is generated by $c$-fold brackets in $H = \overline{G}_2$ and $K_b$ is generated by $b$-fold outer brackets with $\overline{G}$. By the standard lower central inclusion $[\overline{G}_r, \overline{G}_s] \subseteq \overline{G}_{r+s}$ (proved by induction on $s$ via the three-subgroup lemma), we have $[[X_1, \dots, X_c], y_1, \dots, y_b] \in \overline{G}_{2c + t + b}$, so
+\begin{equation}
+\label{eq:depth_sum}
+2c + t + b \le L.
+\end{equation}
+By maximality of $t$, replacing any single $X_i$ by an element of $\overline{G}_{3 + t_i}$ annihilates the bracket. Substituting $X_i = [a_i, b_i, z_{i,1}, \dots, z_{i, t_i}]$ therefore defines a nontrivial scalar map
+\[
+F : A^{2c + t + b} \longrightarrow \Sone
+\]
+that is a character of $A$ in each of its $2c + t + b$ inputs separately (including when entries repeat).
+
+For any tuple of letters in $G$ of maximum displacement $d = \max d(\text{letter})$, we claim
+\begin{equation}
+\label{eq:F_bound}
+|1 - F| \le 4096 \cdot 2^{2c + t + b} d^2.
+\end{equation}
+To prove \eqref{eq:F_bound}, put $B_i = [a_i, b_i] \in H$. Because $H/[H, H]$ is abelian and $[X, z] = X(z X^{-1} z^{-1})$, induction on $t_i$ expresses $X_i$ modulo $[H, H]$ as a product of $2^{t_i}$ conjugates $w'_i B_i^{\pm 1} (w'_i)^{-1}$, where $w'_i$ ranges over all subwords of the reversed list $(z_{i, t_i}, \dots, z_{i,1})$. Since $[X_1, \dots, X_c] \in K = H_c$ depends only on $X_i \bmod [H, H]$ and is multilinear in each slot, and since $K$ is abelian so the $b$ outer brackets expand identically as a product of $2^b$ conjugates by subwords $u$ of $(y_b, \dots, y_1)$, we expand $F$ as a product of $2^{t + b}$ terms (or their inverses) in $K$. Each term has the form
+\[
+T = [w_1 B_1 w_1^{-1}, \dots, w_c B_c w_c^{-1}] \in K,
+\]
+where each $w_i = u w'_i$ is a subword of the length-$(b + t_i)$ list $(y_b, \dots, y_1, z_{i, t_i}, \dots, z_{i, 1})$. Notice that each $T \in K$ acts on the $\chi$-eigenspace as the scalar $\chi(T)$, while their product over all $2^{t+b}$ terms equals the common scalar $F$ on every $\chi$-eigenspace.
+
+For each slot $i \in \{1, \dots, c\}$ and $\chi \in \widehat{K}$, define $M_{i,\chi} = \max_{w_i}\|P_\chi(\rho(w_i)v - v)\|$, and call $\chi$ \emph{bad} if $\sum_{i=1}^c n_i M_{i,\chi} > \|v_\chi\|/4$. By Lemma~\ref{lem:subwords} (with $m = b + t_i \le b + t$) and the $\ell^2(\widehat{K})$ triangle inequality, the total squared mass of bad components obeys
+\[
+\sum_{\chi\text{ bad}} \|v_\chi\|^2
+\le 16 \sum_\chi \left(\sum_{i=1}^c n_i M_{i,\chi}\right)^2
+\le 16 \left(\sum_{i=1}^c n_i \Big(\sum_\chi M_{i,\chi}^2\Big)^{1/2}\right)^2
+\le 16 \cdot 6\, l_c^2\, 2^{b + t} d^2.
+\]
+We charge the bad components \emph{once} before expanding $|1 - F|$, contributing at most $2\sum_{\chi\text{ bad}}\|v_\chi\|^2$ to $|1 - F| = \sum_\chi |1 - F|\,\|v_\chi\|^2$.
+
+On every good component $\chi$, apply the triangle inequality $|1 - F| \le \sum_{T} |1 - \chi(T)|$ across the $2^{t+b}$ terms and invoke Lemma~\ref{lem:central_bracket} on each term. For any fixed term $T$ and slot $i$, centrality of $K$ in $H$ implies $\rho(w_i B_i w_i^{-1})$ commutes with $P_\chi$, so
+\[
+(\rho(w_i B_i w_i^{-1}) - I) P_\chi \rho(w_i) v
+= P_\chi \rho(w_i) (\rho(B_i) - I) v.
+\]
+Summing $\Delta_i^2$ orthogonally over all $\chi \in \widehat{K}$ therefore yields
+\[
+\sum_\chi \Delta_i^2 = \|\rho(w_i)(\rho(B_i) - I)v\|^2 = d(B_i)^2 \le 16 d^2,
+\]
+because $B_i = a_i b_i a_i^{-1} b_i^{-1}$ has length $4$. Summing over the $c$ slots (with $\sum n_i = l_c$) and over all $2^{t+b}$ terms bounds the good-component contribution by $101 \cdot 16\, l_c^2\, 2^{t+b} d^2$ (since $32\pi < 101$). Adding the bad-component contribution and using $l_c = 3\cdot 2^{c-1} - 2 \le \frac{3}{2} 2^c \implies l_c^2 \le \frac{9}{4} 2^{2c}$ gives
+\[
+|1 - F| \le (2\cdot 16\cdot 6 + 16\cdot 101)\,\frac{9}{4}\, 2^{2c + t + b} d^2
+= 4068 \cdot 2^{2c + t + b} d^2
+< 4096 \cdot 2^{2c + t + b} d^2,
+\]
+proving \eqref{eq:F_bound}.
+
+Among all tuples in $\supp(\mu)^{2c+t+b}$ with $F \neq 1$, select one minimizing the sum of squared displacements of its letters, and freeze all coordinates except one attaining the maximum displacement. Varying that slot defines a nontrivial character $\xi \in \widehat{A}$. Whenever $g \in \supp(\mu)$ satisfies $\xi(g) \neq 1$, minimality forces $d(g)$ to be the maximum displacement of the substituted tuple, so \eqref{eq:depth_sum} and \eqref{eq:F_bound} give
+\[
+|1 - \xi(g)| \le 4096 \cdot 2^L d(g)^2,
+\]
+which holds trivially when $\xi(g) = 1$. Averaging over $g \sim \mu$ via \eqref{eq:char_cheeger} and using $\E_\mu d(g)^2 = 2\mathcal{E}_\rho(v)$ yields
+\[
+h_A \le \frac{3}{4} \cdot 4096 \cdot 2^L \cdot 2\mathcal{E}_\rho(v) = 6144 \cdot 2^L \mathcal{E}_\rho(v).
+\]
+Summing orthogonally over all irreducibles nontrivial on $G''$ (and their multiplicity copies) establishes \eqref{eq:met_l2} with $C' = 6144$. Both $\operatorname{im}(P_M)$ and $\ker(P_M)$ reduce the symmetrized Laplacian, yielding the spectral assertion, and \eqref{eq:coarea_transfer} with $Q = M$ and $D = 6144 \cdot 2^L / h_A$ gives \eqref{eq:met_cheeger} with $C = 12288$.
+\end{proof}
+
+% ==============================================================================
+\section{A Bilinear Test at the Inverse Conductance Scale}
+\label{sec:bilinear}
+% ==============================================================================
+
+Set $h = h_A$ and $N = \lceil 1/h \rceil$, and let $X, Y$ be independent products of $N$ i.i.d.\ lazy increments each, where each increment has law $(\delta_1 + \mu)/2$ (with $\mu$ symmetric). We use the same letters $X, Y$ for their images in $A$.
+
+\begin{lemma}[Uniform Detection of Alternating Bicharacters]
+\label{lem:bilinear}
+There exists an absolute constant $c_0 > 0$ (explicitly $c_0 = 2^{-53}$) such that for every nontrivial alternating bicharacter $B : A \times A \to \Sone$,
+\begin{equation}
+\label{eq:bilinear}
+\E|1 - B(X, Y)| \ge c_0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $D = \{a \in A : B(a, y) = 1 \text{ for all } y \in A\}$ be the radical of $B$, and let $m = \mu(A \setminus D)$. Since $B$ is nontrivial, $D$ is a proper subgroup of $A$, so $\pi(D) \le 1/2$ and $\Phi_A(D) = m \ge h > 0$. For each $s \in A \setminus D$, write $\theta_s(g) \in [-1/2, 1/2)$ for the centered phase of $B(s, g)$ (so $B(s, g) = e^{2\pi i \theta_s(g)}$). By alternation, $\theta_s(g) = 0$ for all $g \in D$, and by \eqref{eq:char_cheeger}, $\E_\mu|\theta_s(g)| \ge h/3$.
+
+Set $r = \lceil \sqrt{m/h} \rceil \ge 1$. For every real $|u| \le 1/2$, we have
+\begin{equation}
+\label{eq:sin2_bounds}
+\frac{1}{32}\min(1, r^2 u^2)
+\le \frac{1}{r}\sum_{a=1}^r \sin^2(\pi a u)
+\le \max_{1 \le a \le r}\sin^2(\pi a u)
+\le 10\min(1, r^2 u^2).
+\end{equation}
+Indeed, the upper bound follows from $\sin^2(\pi a u) \le \min(1, \pi^2 r^2 u^2)$ and $\pi^2 < 10$. For the lower bound: when $r = 1$, $\sin^2(\pi u) \ge 4 u^2 \ge \frac{1}{32}\min(1, u^2)$; when $r \ge 2$ and $|u| \ge 1/r$, summing the geometric series gives $\frac{1}{r}\sum_{a=1}^r \sin^2(\pi a u) = \frac{1}{2} - \frac{1}{2r}\RePart\sum_{a=1}^r e^{2\pi i a u} \ge \frac{1}{2} - \frac{1}{2r|\sin(\pi u)|} \ge \frac{1}{2} - \frac{1}{4 r|u|} \ge \frac{1}{4}$; when $r \ge 2$ and $|u| < 1/r$, restricting to $1 \le a \le \lfloor r/2 \rfloor$ (where $a|u| < 1/2$ and $\lfloor r/2 \rfloor \ge r/3$) gives $\frac{1}{r}\sum_{a=1}^{\lfloor r/2 \rfloor} 4 a^2 u^2 \ge \frac{4}{r}\cdot \frac{(r/3)^3}{3} u^2 = \frac{4}{81} r^2 u^2 > \frac{1}{32} r^2 u^2$.
+
+Define $J = \E_\mu[\min(1, r^2 \theta_s^2)]$. Splitting $\E_\mu|\theta_s| \ge h/3$ at $|\theta_s| = 1/r$ gives
+\[
+\frac{h}{3} \le \E_\mu\big[|\theta_s|\1_{\{|\theta_s| \ge 1/r\}}\big] + \E_\mu\big[|\theta_s|\1_{\{0 < |\theta_s| < 1/r,\ g \notin D\}}\big]
+\le \frac{J}{2} + \frac{\sqrt{m J}}{r} \le \frac{J}{2} + \sqrt{h J},
+\]
+by $|\theta_s| \le 1/2$ on the first piece and Cauchy--Schwarz against $\1_{A \setminus D}$ on the second. If $J < h/16$, then $J/2 + \sqrt{hJ} < (9/32)h < h/3$; hence $J \ge h/16$.
+
+By \eqref{eq:sin2_bounds}, $f(a) := \E_\mu[\sin^2(\pi a\theta_s)]$ satisfies $\frac{1}{r}\sum_{a=1}^r f(a) \ge J/32$ and $\max_a f(a) \le 10 J$. Let $p_{\mathrm{good}}$ be the fraction of $a \in \{1, \dots, r\}$ with $f(a) \ge J/64$. Then $J/32 \le 10 J p_{\mathrm{good}} + J/64$, whence $p_{\mathrm{good}} \ge 1/640$. For every such good power $a$, $f(a) \ge J/64 \ge h/1024$. Because each lazy increment has law $(\delta_1 + \mu)/2$ with symmetric $\mu$, $\E_{\mathrm{inc}}[B(s, \mathrm{inc})^a] = 1 - f(a) \in [0, 1]$, so
+\[
+\E_Y[B(s, Y)^a] = (1 - f(a))^N \le e^{-N f(a)} \le e^{-1/1024},
+\]
+and hence $\E_Y[\sin^2(\pi a\theta_s(Y))] = \frac{1}{2}(1 - \E_Y[B(s, Y)^a]) \ge \frac{1}{2}(1 - e^{-1/1024}) \ge 1/4096$ (using $1 - e^{-x} \ge x/2$ on $[0, 1]$). Averaging over $1 \le a \le r$ and applying the upper bound of \eqref{eq:sin2_bounds} gives, uniformly for all $s \in A \setminus D$,
+\[
+\E_Y\big[\min(1, r^2\theta_s(Y)^2)\big] \ge \frac{1}{10 \cdot 640 \cdot 4096} > 2^{-25} =: c'.
+\]
+
+Now average over $s \sim \mu_{\mathrm{rest}} := \mu|_{A \setminus D} / m$, setting $U(Y) = \E_{s \sim \mu_{\mathrm{rest}}}[\min(1, r^2\theta_s(Y)^2)] \in [0, 1]$. Since $\E_Y[U(Y)] \ge c'$, the event $\mathcal{G} = \{U(Y) \ge c'/2\}$ satisfies $\Prob(\mathcal{G}) \ge c'/2$. Because $m \ge h$, $r = \lceil\sqrt{m/h}\rceil \le 2\sqrt{m/h}$, so $m/r^2 \ge h/4$. On $\mathcal{G}$,
+\[
+\E_{s \sim \mu}[\sin^2(\pi\theta_s(Y))]
+\ge 4\E_{s \sim \mu}[\theta_s(Y)^2]
+\ge \frac{4 m}{r^2} U(Y) \ge \frac{2 c' m}{r^2} \ge \frac{c' h}{2}.
+\]
+Averaging $B(X, Y)$ over the independent walk $X$ yields $\E_X[B(X, Y) \mid Y] = (1 - \sigma(Y))^N$, where $\sigma(Y) := \E_{s \sim \mu}[\sin^2(\pi\theta_s(Y))]$. This conditional expectation lies in $[0, 1]$ everywhere and is at most $e^{-N c' h / 2} \le e^{-c'/2}$ on $\mathcal{G}$. Therefore
+\[
+\E|1 - B(X, Y)| \ge 1 - \E[\RePart B(X, Y)]
+\ge \frac{c'}{2}\big(1 - e^{-c'/2}\big) \ge \frac{(c')^2}{8} = 2^{-53} = c_0,
+\]
+proving \eqref{eq:bilinear}.
+\end{proof}
+
+% ==============================================================================
+\section{Metabelian Estimate and Proof of \texorpdfstring{Theorem~\ref{thm:exp_rate}}{Theorem 1.1}}
+\label{sec:met_upper}
+% ==============================================================================
+
+Assume throughout this section that $G$ is metabelian of class at most $L$, so $K = G'$ is abelian. Keep $h = h_A$, $N = \lceil 1/h \rceil$, and the independent lazy walks $X, Y$ of Section~\ref{sec:bilinear}, and set $Z = [X, Y] \in K$.
+
+\begin{lemma}[Metabelian Irreducible Representation Estimate]
+\label{lem:met_irrep}
+Let $\rho$ be any nonlinear irreducible unitary representation of a metabelian nilpotent group $G$ of class at most $L$, and let $v$ be a unit vector. Writing $v_\chi = P_\chi v$ for the spectral projections of $K = G'$,
+\begin{equation}
+\label{eq:met_irrep}
+1 \le C_* 2^L \left(\frac{\mathcal{E}_\rho(v)}{h} + \E_Z \sum_{\chi \in \widehat{K}} \|v_\chi\|^2 |1 - \chi(Z)|\right),
+\end{equation}
+where $C_* = 2^{59}$.
+\end{lemma}
+
+\begin{proof}
+Let $j \in \{2, \dots, L\}$ be the largest index with $\rho(G_j) \neq I$. By Schur's lemma and the multilinearity of $G_j / G_{j+1}$, the length-$j$ left-nested commutator defines a nontrivial multilinear scalar map $F : A^j \to \Sone$ which is alternating in its first two entries (since $[x, x] = 1$).
+
+Let $S_{\mathrm{good}} = \{g \in \supp(\mu) : d(g)^2 \le 4\mathcal{E}_\rho(v)/h\}$. Because $\E_\mu[d(g)^2] = 2\mathcal{E}_\rho(v) > 0$, Markov's inequality gives $\mu(\supp(\mu) \setminus S_{\mathrm{good}}) < h/2$. Since every proper subgroup of $A$ misses $\mu$-mass at least $h$, $S_{\mathrm{good}}$ generates $A$ and hence $G$. By multilinearity, we can choose $s_1, \dots, s_{j-2} \in S_{\mathrm{good}}$ (an empty list if $j = 2$) such that $B(X, Y) := F(X, Y, s_1, \dots, s_{j-2})$ is a nontrivial alternating bicharacter on $A$.
+
+Because $K = G'$ is abelian, expanding $[Z, s_1, \dots, s_{j-2}]$ iteratively via $[k, s] = k(s k^{-1} s^{-1})$ writes it as a product of $2^{j-2}$ conjugates $w Z w^{-1}$ (or their inverses), where $w$ runs over all $2^{j-2}$ subwords of the reversed list $(s_{j-2}, \dots, s_1)$. Call a component $\chi \in \widehat{K}$ \emph{bad} if $\max_w \|P_\chi(\rho(w)v - v)\| > \|v_\chi\|/2$. Applying Lemma~\ref{lem:subwords} with $m = j - 2$ and $d^2 = 4\mathcal{E}_\rho(v)/h$ bounds the total bad mass by
+\[
+\sum_{\chi\text{ bad}} \|v_\chi\|^2
+\le 4 \sum_\chi \max_w \|P_\chi(\rho(w)v - v)\|^2
+\le 4 \cdot 6 \cdot 2^{j-2} \cdot \frac{4\mathcal{E}_\rho(v)}{h}
+= 96 \cdot 2^{j-2} \frac{\mathcal{E}_\rho(v)}{h}.
+\]
+Bad components contribute at most twice their mass to $|1 - B(X, Y)|$.
+
+On every good component $\chi$, the reverse triangle inequality gives $\|P_\chi \rho(w) v\| \ge \|v_\chi\|/2$, i.e., $\|v_\chi\|^2 \le 4\|P_\chi \rho(w) v\|^2$. For each conjugate $w Z w^{-1}$, because $\rho(w)^{-1} P_\chi \rho(w) = P_{\chi^w}$ (where $\chi^w(k) = \chi(w k w^{-1})$), we have $\|P_\chi \rho(w)v\|^2 = \|v_{\chi^w}\|^2$ and $\chi(w Z w^{-1}) = \chi^w(Z)$. As $\chi \mapsto \chi^w$ permutes $\widehat{K}$, each of the $2^{j-2}$ terms contributes at most
+\[
+\sum_{\chi\text{ good}} \|v_\chi\|^2 |1 - \chi(w Z w^{-1})|
+\le 4 \sum_\chi \|v_{\chi^w}\|^2 |1 - \chi^w(Z)|
+= 4 \sum_{\chi'} \|v_{\chi'}\|^2 |1 - \chi'(Z)|.
+\]
+Summing over all $2^{j-2}$ terms, taking expectations over $Z = [X, Y]$, and applying Lemma~\ref{lem:bilinear} yields
+\[
+c_0 \le \E|1 - B(X, Y)|
+\le 192 \cdot 2^{j-2}\frac{\mathcal{E}_\rho(v)}{h} + 4 \cdot 2^{j-2} \E_Z \sum_\chi \|v_\chi\|^2 |1 - \chi(Z)|.
+\]
+Dividing by $c_0 = 2^{-53}$ and noting $2^{j-2} \le 2^L / 4$ gives $48 \cdot 2^{53} < 2^{59} = C_*$, proving \eqref{eq:met_irrep}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp_rate}]
+Let $G$ first be metabelian of class at most $L$, let $f = \1_S$ be any indicator on $G$, and set $V = \|f - P_A f\|_2^2$. In the regular representation, the nontrivial $K$-character projections $P_\chi$ ($\chi \in \widehat{K} \setminus \{1\}$) span precisely the orthogonal complement of $\operatorname{im}(P_A)$ (every $1$-dimensional representation kills $K = G'$), so $\sum_{\chi \neq 1} \|P_\chi f\|_2^2 = V$. Multiplying \eqref{eq:met_irrep} by the squared component norms across all nonlinear irreducibles and summing yields
+\begin{equation}
+\label{eq:V_met}
+V \le C_* 2^L \left(\frac{b_G(f)}{h} + \E_Z \sum_{\chi \neq 1} \|P_\chi f\|_2^2 |1 - \chi(Z)|\right).
+\end{equation}
+
+For any fixed $z \in K$, set $d_z = \|R_z f - f\|_1$. For every $0 < u \le 1/2$, we claim
+\begin{equation}
+\label{eq:tail_K}
+\sum_{\|\arg \chi(z)/(2\pi)\|_{\T} \ge u} \|P_\chi f\|_2^2 \le \frac{d_z}{u}.
+\end{equation}
+Indeed, putting $T = \lceil 1/u \rceil \ge 2$, the geometric-series bound gives $\frac{1}{T}\sum_{a=0}^{T-1}|1 - \chi(z)^a|^2 \ge 1$ whenever $\|\arg\chi(z)/(2\pi)\|_{\T} \ge u$, while for an indicator $f = \1_S$ we have $\|R_{z^a} f - f\|_2^2 = \|R_{z^a} f - f\|_1 \le a d_z$, whose average over $0 \le a \le T - 1$ is $\frac{T - 1}{2} d_z < \frac{d_z}{2u} < \frac{d_z}{u}$, proving \eqref{eq:tail_K}.
+
+Because $|1 - \chi(z)| \le 2\pi\|\arg\chi(z)/(2\pi)\|_{\T}$, integrating \eqref{eq:tail_K} over $u \in (0, 1/2]$ and splitting at any $\epsilon \in (0, 1/2)$ gives
+\[
+\sum_{\chi \neq 1} \|P_\chi f\|_2^2 |1 - \chi(z)|
+\le 2\pi\left(\epsilon V + \int_\epsilon^{1/2} \frac{d_z}{u}\,du\right)
+\le 2\pi\epsilon V + 2\pi\log(1/\epsilon)\, d_z.
+\]
+For a single lazy increment $g \sim (\delta_1 + \mu)/2$, $\E\|R_g f - f\|_1 = \frac{1}{2}\E_\mu\|R_g f - f\|_1 = b_G(f)$. Since $Z = X Y X^{-1} Y^{-1}$ is a word of $4 N$ lazy increments and $h \le 1$ implies $N = \lceil 1/h \rceil \le 2/h$, subadditivity and translation invariance yield $\E d_Z \le 4 N b_G(f) \le 8 b_G(f)/h$. Substituting into \eqref{eq:V_met} with $\epsilon = 2^{-L}/(4\pi(1 + C_*))$ makes $C_* 2^L \cdot 2\pi\epsilon V \le V/2$; absorbing $V/2$ into the left side gives
+\begin{equation}
+\label{eq:V_met_final}
+V \le 2 C_* 2^L \big(1 + 16\pi\log(1/\epsilon)\big)\frac{b_G(f)}{h}
+\le 2^{72}(1 + L) 2^L \frac{b_G(f)}{h},
+\end{equation}
+using $\log(1/\epsilon) \le L + 64$ and $(1 + 16\pi\cdot 65)/2 < 2^{12}$. Applying \eqref{eq:coarea_transfer} with $Q = A$ gives $R_L^{\met} \le 1 + 2^{73}(1 + L) 2^L$, and adding Theorem~\ref{thm:metabelian} ($12288 \cdot 2^L$) proves $R_L \le 2^{74}(1 + L) 2^L$ for every $L \ge 1$.
+
+For the lower bound, $L = 1$ is trivial ($R_1 = 1$). For $L \ge 2$, take the dihedral group $D_{2^{L+1}} = \langle r, s \mid r^{2^L} = s^2 = 1,\ s r s = r^{-1}\rangle$ of order $2^{L+1}$ and class $L$ (its lower central terms are $G_i = \langle r^{2^{i-1}}\rangle$ for $i \ge 2$, so $G' = \langle r^2 \rangle$ is cyclic and $G'' = \{1\}$), with $\mu(s) = \mu(rs) = 1/2$. The Cayley graph on $G$ is the $2^{L+1}$-cycle, while its abelianization $A \cong (\Z/2\Z)^2$ is the $4$-cycle. An even cycle of length $m \ge 4$ has normalized conductance $2/m$ (every proper nonempty cut crosses at least $2$ edges, attained by a half-arc). Thus $h_A / h_G = (2/4)/(2/2^{L+1}) = 2^{L-1}$, showing $2^{L-1} \le R_L^{\met} \le R_L$. Taking $L$-th roots establishes \eqref{eq:exp_rate}.
+\end{proof}
+
+% ==============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:binary}}{Theorem 1.3}: Binary Abelianizations}
+\label{sec:binary}
+% ==============================================================================
+
+By Theorem~\ref{thm:metabelian}, it suffices to prove $h_A/h_G \le C 2^L$ when $G$ is metabelian of class at most $L$ and $A = G/G'$ is an elementary abelian $2$-group (a vector space over $\F_2$). Write $K = G'$; if $K = \{1\}$, $h_A/h_G = 1$.
+
+Because each layer $G_i / G_{i+1}$ is abelian and generated by $i$-fold multilinear commutators factoring through $A^i$, and $A$ has exponent $2$, every $G_i / G_{i+1}$ has exponent dividing $2$; hence $G_i^2 \subseteq G_{i+1}$ for all $i \ge 1$, and $K = G_2$ is an abelian $2$-group. For every nontrivial character $\chi \in \widehat{K} \setminus \{1\}$, put $e(\chi) = \log_2 \ord(\chi) \ge 1$ and define its order-$2$ power $\chi^\flat = \chi^{2^{e(\chi)-1}} : K \to \{\pm 1\}$.
+
+\begin{lemma}[Disjoint-Arc Summation Across Character Orders]
+\label{lem:disjoint_arcs}
+For every $z \in K$ and every indicator $f = \1_S$ on $G$, writing $d_z = \|R_z f - f\|_1$,
+\begin{equation}
+\label{eq:order_sum}
+\sum_{\chi \neq 1} 2^{-e(\chi)} \1_{\{\chi^\flat(z) = -1\}} \|P_\chi f\|_2^2 \le d_z.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each integer $e \ge 1$, let $Q_e$ be the orthogonal averaging operator over the cyclic subgroup $\langle z^{2^e} \rangle$. Every character $\chi \in \widehat{K}$ with $e(\chi) = e$ satisfies $\chi(z^{2^e}) = 1$, so $Q_e$ fixes $P_\chi f$. If moreover $\chi^\flat(z) = \chi(z^{2^{e-1}}) = -1$, then $(R_{z^{2^{e-1}}} - I) P_\chi f = -2 P_\chi f$. Summing orthogonally over all such $\chi$ of order $2^e$ gives
+\[
+4 \sum_{\substack{e(\chi) = e \\ \chi^\flat(z) = -1}} \|P_\chi f\|_2^2
+\le \|(R_{z^{2^{e-1}}} - I) Q_e f\|_2^2.
+\]
+
+Restrict to a single right $z$-orbit of length $2^r$, and let $d \in [0, 1]$ be the fraction of consecutive changes $|f(x z) - f(x)|$ along this orbit (so averaging $d$ over all orbits equals $d_z$). If $e > r$, then $z^{2^{e-1}} = 1$ on the orbit and the difference vanishes. For $1 \le e \le r$, $Q_e f$ averages $f$ over each residue class modulo $2^e$ along the orbit:
+\[
+Q_e f(x z^{2^{e-1}}) - Q_e f(x)
+= \frac{1}{2^{r-e}} \sum_{j=0}^{2^{r-e}-1} \big(f(x z^{j 2^e + 2^{e-1}}) - f(x z^{j 2^e})\big).
+\]
+Crucially, the $2^{r-e}$ discrete arcs from $x z^{j 2^e}$ to $x z^{j 2^e + 2^{e-1}}$ are pairwise disjoint along the $2^r$-cycle, so the sum of their absolute endpoint differences is at most the total number of changes $2^r d$ on the orbit. Dividing by $2^{r-e}$ (and noting $Q_e f \in [0, 1]$) gives the pointwise bound $|Q_e f(x z^{2^{e-1}}) - Q_e f(x)| \le \min(1, 2^e d)$. Splitting the geometric sum at the largest integer $e_0$ with $2^{e_0} d \le 1$ (and trivially when $d = 0$) yields
+\[
+\sum_{e \ge 1} 2^{-e} \min(1, 2^e d)^2
+= \sum_{e=1}^{e_0} 2^e d^2 + \sum_{e > e_0} 2^{-e}
+\le 2\cdot 2^{e_0} d^2 + 2^{-e_0} \le 4 d.
+\]
+Dividing by $4$ and averaging over all $z$-orbits establishes \eqref{eq:order_sum}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Fix an indicator $f = \1_S$ on the metabelian group $G$, and form the vector $w \in \ell^2(\widehat{K})$ with entries $w_\chi = \|P_\chi f\|_2$. Let $\bar{w}$ be the orthogonal projection of $w$ onto vectors constant on conjugation orbits of $G$ on $\widehat{K}$; since $K$ is abelian, this permutation action factors through $A$, and the trivial character $\chi = 1$ forms its own singleton orbit ($\bar{w}_1 = w_1$). For any $g \in G$, unitarity of $R_g$ gives $\|P_\chi R_g f\|_2 = \|P_{\chi^{g^{-1}}} f\|_2 = w_{\chi^{g^{-1}}}$, so the reverse triangle inequality componentwise yields
+\[
+\sum_{\chi \in \widehat{K}} |w_{\chi^{g^{-1}}} - w_\chi|^2
+\le \sum_{\chi \in \widehat{K}} \|P_\chi(R_g f - f)\|_2^2
+= \|R_g f - f\|_2^2.
+\]
+Taking $\frac{1}{2}\E_\mu$ bounds the permutation Dirichlet form of $w$ by $\mathcal{E}_G(f) = b_G(f)$. On the orthogonal complement of orbit-constant vectors, every irreducible summand is a nontrivial character $\xi$ of $A \cong \F_2^r$, so its energy is at least $\lambda_A$. Because every nontrivial binary character $\xi : A \to \{\pm 1\}$ satisfies $\mathcal{E}_A(\xi) = 2\Prob_\mu(\xi(g) = -1) = 2\Phi_A(\ker\xi) \ge 2 h$ (where $h = h_A$), we have $\lambda_A \ge 2 h$ (in fact $\lambda_A = 2 h$) and hence
+\begin{equation}
+\label{eq:orbit_avg}
+\|w - \bar{w}\|_{\ell^2}^2 \le \frac{b_G(f)}{2 h}.
+\end{equation}
+
+Now fix any nontrivial $\chi \in \widehat{K} \setminus \{1\}$ with $e = e(\chi) \ge 1$, and let $D \ge 2$ be the largest integer such that $\chi^\flat$ is nontrivial on $G_D$. Pick $g \in G_D$ with $\chi^\flat(g) = -1$. Since $G_i^2 \subseteq G_{i+1}$ for all $i$, repeated squaring gives $g^{2^{e-1}} \in G_{D + e - 1}$. Because $\chi(g^{2^{e-1}}) = \chi^\flat(g) = -1 \neq 1$, we have $g^{2^{e-1}} \neq 1$ and hence $G_{D + e - 1} \neq \{1\}$, proving the order--depth inequality
+\[
+D + e - 1 \le L.
+\]
+Since $\chi^\flat$ kills $G_{D+1}$ and is nontrivial on $G_D$, there exist $s_1, \dots, s_{D-2} \in G$ such that $(X, Y) \mapsto \chi^\flat([X, Y, s_1, \dots, s_{D-2}])$ is a nontrivial alternating bicharacter $B : A \times A \to \{\pm 1\}$. By Lemma~\ref{lem:bilinear}, $\E|1 - B(X, Y)| = 2\Prob(B(X, Y) = -1) \ge c_0$, so $\Prob_{X, Y}(B(X, Y) = -1) \ge c_0 / 2$.
+
+Whenever $B(X, Y) = -1$, expanding $[Z, s_1, \dots, s_{D-2}]$ ($Z = [X, Y]$) as a product of $2^{D-2}$ conjugates of $Z$ shows that at least one conjugate satisfies $\chi^\flat(a Z a^{-1}) = -1$. Define $P : A \to \F_2$ by $(-1)^{P(a)} = \chi^\flat(a Z a^{-1})$ (well defined on $A = G/K$ because $K$ is abelian). Each directional difference $\Delta_u P(a) = P(a + u) - P(a)$ replaces $Z \in G_2$ by $[u, Z] \in G_3$ (up to sign, which $\chi^\flat$ ignores), so every $(D - 1)$-th iterated finite difference evaluates $\chi^\flat$ on an element of $G_{D+1}$ and vanishes identically. In the unique multilinear polynomial expansion of $P$ on $\F_2^r$, each monomial coefficient is an iterated finite difference at $0$, so $\deg_{\F_2}(P) \le D - 2$. By induction on degree (picking a variable in a top-degree monomial and noting each pair where the difference is $1$ contributes at least one nonzero value), every nonzero polynomial of degree at most $D - 2$ on $\F_2^r$ is nonzero on at least a fraction $2^{-(D-2)}$ of $A$. Thus for $a \sim \mathrm{Unif}(A)$ independent of $(X, Y)$,
+\begin{equation}
+\label{eq:binary_detect}
+2^{-e}\Prob_{X, Y, a}\big(\chi^\flat(a Z a^{-1}) = -1\big)
+\ge 2^{-e}\frac{c_0}{2}\, 2^{-(D-2)}
+= c_0 2^{-(D + e - 1)} \ge c_0 2^{-L}.
+\end{equation}
+
+Multiply \eqref{eq:binary_detect} by $\bar{w}_\chi^2$ and sum over $\chi \neq 1$. Because conjugation by $a \in A$ preserves $e(\chi)$ and $\bar{w}_\chi$, substituting $\chi' = \chi^a$ eliminates $a$, giving via $\bar{w}_\chi^2 \le 2 w_\chi^2 + 2(w_\chi - \bar{w}_\chi)^2$, Lemma~\ref{lem:disjoint_arcs}, \eqref{eq:orbit_avg}, and $\E d_Z \le 8 b_G(f)/h$:
+\[
+c_0 2^{-L} \sum_{\chi \neq 1} \bar{w}_\chi^2
+\le 2\E_Z\sum_{\chi \neq 1} 2^{-e(\chi)}\1_{\{\chi^\flat(Z) = -1\}} w_\chi^2 + 2\|w - \bar{w}\|_{\ell^2}^2
+\le 2\E d_Z + \frac{b_G(f)}{h}
+\le 17\,\frac{b_G(f)}{h}.
+\]
+By orthogonality of orbit averaging ($\sum_{\chi \neq 1} w_\chi^2 = \sum_{\chi \neq 1} \bar{w}_\chi^2 + \|w - \bar{w}\|_{\ell^2}^2$),
+\[
+\|f - P_A f\|_2^2 \le \left(\frac{17}{c_0} 2^L + \frac{1}{2}\right)\frac{b_G(f)}{h}
+\le 17.5 \cdot 2^{53} \cdot 2^L \frac{b_G(f)}{h}.
+\]
+Applying \eqref{eq:coarea_transfer} gives $h_A / h_M \le 1 + 35 \cdot 2^{53} \cdot 2^L$, and adding Theorem~\ref{thm:metabelian} yields $h_A / h_G \le 1 + (12288 + 35 \cdot 2^{53}) 2^L < 2^{60} 2^L$, proving Theorem~\ref{thm:binary}.
+\end{proof}
+
+% ==============================================================================
+\section{Explicit Constants, Structural Consequences, and Scope}
+\label{sec:constants}
+% ==============================================================================
+
+\subsection{Tracking of Explicit Constants}
+
+The proof yields the following explicit conservative constants depending solely on the nilpotency class $L$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Theorem~\ref{thm:metabelian}:} $(\sqrt{2} + 1)^2 < 6$ in Lemma~\ref{lem:subwords} and $32\pi < 101$ in Lemma~\ref{lem:central_bracket} give $(2\cdot 16\cdot 6 + 16\cdot 101)\frac{9}{4} = 4068 < 4096$ in \eqref{eq:F_bound}, $6144$ in \eqref{eq:met_l2}, and $12288$ in \eqref{eq:met_cheeger}.
+\item \emph{Lemma~\ref{lem:bilinear}:} Constants $1/32$ and $10$ in \eqref{eq:sin2_bounds} yield $J \ge h/16$, $p_{\mathrm{good}} \ge 1/640$, $c' = 2^{-25}$ (since $640\cdot 4096\cdot 10 < 2^{25}$), and $c_0 = (c')^2/8 = 2^{-53}$.
+\item \emph{Theorem~\ref{thm:exp_rate} and Theorem~\ref{thm:binary}:} Lemma~\ref{lem:met_irrep} admits $C_* = 2^{59}$, Lemma~\ref{lem:disjoint_arcs} has exact constant $1$, \eqref{eq:V_met_final} admits $2^{72}$, Theorem~\ref{thm:exp_rate} admits $2^{74}$, and Theorem~\ref{thm:binary} admits $2^{60}$.
+\end{itemize}
+
+\subsection{Cut Concentration on Metabelian Cosets and the Remaining Open Question}
+
+Fix any $G, \mu$ and write $q = h_G/h_A$. By \eqref{eq:met_l2}, rounding $P_M \1_S$ to its nearest bit satisfies $|\1_S - \round(P_M \1_S)| \le 2|\1_S - P_M \1_S|$, so every set $S$ of conductance $\phi$ differs from a union of $G''$-cosets by at most $4\cdot 6144 \cdot 2^L (\phi/h_A)\,|S|$ vertices. Consequently, along \emph{any} sequence with $2^L h_G / h_A \to 0$, minimizing cuts agree with lifts from $M = G/G''$ up to vanishing relative error and $h_G/h_M \to 1$. Any super-$2^L$ Cheeger distortion must therefore already occur in metabelian nilpotent groups with non-binary abelianizations.
+
+\begin{remark}[Open Problem: Removing the Linear Factor]
+Is $\sup_L 2^{-L} R_L^{\met} < \infty$? In the general metabelian proof, the factor $1 + L$ enters solely when integrating \eqref{eq:tail_K} over scales down to $\epsilon \asymp 2^{-L}$. For binary abelianizations, Lemma~\ref{lem:disjoint_arcs} sums those scales without logarithmic loss by combining the order--depth inequality $D + e - 1 \le L$ with the exact binary gap $\lambda_A = 2 h_A$ in \eqref{eq:orbit_avg}. Neither ingredient holds uniformly for arbitrary abelianizations.
+\end{remark}
+
+\subsection{Comparison with Prior Work and Exact Verification}
+
+In a companion paper~\cite{Peronvuo26a}, we proved the degree-free bound $h_A/h_G \le 1 + 24(3\cdot 2^{L-2} - 2)^2 = O(4^L)$ via a direct $L^2$ spectral transfer, which cannot beat base $4$ on dihedral $2$-groups because their lowest nonabelian cosine eigenfunction has energy $\sim \frac{\pi^2}{2}4^{-L} h_A$. The present paper is completely self-contained and lowers the upper bound on the exponential rate from $4$ to the exact value $2$.
+
+For context, Hadad~\cite[Theorem~1.8 and \S2]{Hadad10} developed central-extension Kazhdan comparisons and character-orbit norm averaging (precedents for \eqref{eq:orbit_avg}), while Hermon, Huang, and Salez~\cite[\S\S3.2, 4]{HHS26} examined dihedral relaxation-time distortion and powered commutators. On an even cycle, relaxation time scales quadratically in cycle length whereas inverse conductance scales linearly, explaining why relaxation-time distortion has exponential base $4$ while Cheeger distortion has exact exponential base $2$.
+
+No theorem in this paper relies on computation. Independently of the proofs, the companion verification archive (\texttt{Cheeger\_Distortion\_Replay.zip}) checks pure-integer, rational, and matrix identities including non-metabelian commutator-conjugate expansions in $U_6(\F_5)$, exact unitary commutator bounds, Lemma~\ref{lem:bilinear} trigonometric bounds, exhaustive verification of Lemma~\ref{lem:disjoint_arcs} across all $65{,}812$ binary indicators on cycles $C_2, C_4, C_8, C_{16}$, dihedral $2^{L-1}$ ratios, and all explicit constants of Section~\ref{sec:constants}.
+
+\subsection*{AI-Assistance Disclosure}
+
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, and \LaTeX{} typesetting were conducted with AI assistance (large language models). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying standalone exact-arithmetic verification suite is provided solely as an independent sanity check on finite identities and examples. Independent human peer review and formal historical priority remain unestablished.
+
+\begin{thebibliography}{9}
+
+\bibitem{Hadad10}
+U.~Hadad,
+\emph{Kazhdan constants of group extensions},
+Internat.\ J.\ Algebra Comput.\ \textbf{20} (2010), no.~5, 671--688.
+\href{https://arxiv.org/abs/0902.3152}{arXiv:0902.3152}.
+
+\bibitem{HHS26}
+J.~Hermon, X.~Huang, and J.~Salez,
+\emph{Cutoff for random walks on nilpotent groups},
+preprint (26 October 2026),
+\href{https://arxiv.org/abs/2610.35561}{arXiv:2610.35561v1}.
+
+\bibitem{Peronvuo26a}
+T.~Peronvuo,
+\emph{Expansion and relaxation through abelianization: Weighted nilpotent walks and the isoperimetric profile of random abelian Cayley graphs},
+preprint (December 2026), Theorems~1.1 and~1.2.
+
+\end{thebibliography}
+
+\end{document}
